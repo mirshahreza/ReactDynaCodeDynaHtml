@@ -2,7 +2,7 @@
 // این کامپوننت وظیفه لود کردن، تبدیل و نمایش کدهای JSX از فایل‌های خارجی را دارد.
 // This component handles fetching, transforming, and rendering external JSX files.
 
-window.DynamicContent = function({ url, context = {} }) {
+window.DynamicContent = function({ url, context = {}, isSystem = false }) {
     const [content, setContent] = React.useState(null);
     const [loading, setLoading] = React.useState(true);
     const [errObj, setErrObj] = React.useState(null);
@@ -62,21 +62,13 @@ window.DynamicContent = function({ url, context = {} }) {
     }, [url]); // وابستگی فقط به URL است
 
     if (errObj) {
-        return (
-            <div className="p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-50 dark:bg-gray-800 dark:text-red-400" role="alert">
-                <span className="font-medium">خطا در بارگزاری کامپوننت:</span> {errObj.message}
-            </div>
-        );
+        if (isSystem) return <div style={{color:'red'}}>System Error: {errObj.message}</div>;
+        return <DynamicContent url="./error-display.html" context={{ message: errObj.message }} isSystem={true} />;
     }
 
     if (loading) {
-        return (
-            <div className="flex items-center justify-center p-10">
-                <div className="px-3 py-1 text-xs font-medium leading-none text-center text-blue-800 bg-blue-200 rounded-full animate-pulse dark:bg-blue-900 dark:text-blue-200">
-                    در حال بارگزاری...
-                </div>
-            </div>
-        );
+        if (isSystem) return <div className="text-xs text-gray-400 p-2">...</div>;
+        return <DynamicContent url="./loading-display.html" isSystem={true} />;
     }
 
     return content;
