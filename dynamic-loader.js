@@ -53,7 +53,7 @@ window.DynamicContent = function({ url, context = {}, isSystem = false }) {
         load();
 
         return () => { active = false; };
-    }, [url]); // وابستگی فقط به URL است
+    }, [url]); 
 
     if (errObj) {
         if (isSystem) return <div style={{color:'red'}}>System Error: {errObj.message}</div>;
