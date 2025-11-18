@@ -39,3 +39,7 @@ const func = new Function('React', ...contextKeys, funcBody);
 
 ## نتیجه‌گیری
 اگرچه این روش جایگزین کاملی برای بیلد در برنامه‌های بسیار بزرگ و حساس به پرفورمنس نیست، اما رویکرد "No-Build" انعطاف‌پذیری بی‌نظیری را برای محتوای پویا، سیستم‌های پلاگین و ادغام‌های سبک فراهم می‌کند.
+
+## سورس کد
+شما می‌توانید سورس کد کامل این پروژه را در گیت‌هاب مشاهده کنید:
+[https://github.com/mirshahreza/ReactDynaCodeDynaHtml](https://github.com/mirshahreza/ReactDynaCodeDynaHtml)

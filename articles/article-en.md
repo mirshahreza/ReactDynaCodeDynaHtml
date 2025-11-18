@@ -39,3 +39,7 @@ This technique allows us to:
 
 ## Conclusion
 While not a replacement for build steps in massive, performance-critical applications, this "No-Build" approach offers unmatched flexibility for dynamic content, plugin systems, and lightweight integrations.
+
+## Source Code
+You can find the complete source code for this project on GitHub:
+[https://github.com/mirshahreza/ReactDynaCodeDynaHtml](https://github.com/mirshahreza/ReactDynaCodeDynaHtml)
