@@ -9,7 +9,7 @@ if (!rootElement) {
 
 const root = ReactDOM.createRoot(rootElement);
 
-const Splitter = () => {
+function App() {
     const [leftWidth, setLeftWidth] = React.useState(50);
     const [isDragging, setIsDragging] = React.useState(false);
     const containerRef = React.useRef(null);
@@ -37,15 +37,6 @@ const Splitter = () => {
         };
     }, [isDragging]);
 
-    return (
-        <DynamicContent 
-            url="./splitter.html" 
-            context={{ leftWidth, containerRef, handleMouseDown }} 
-        />
-    );
-};
-
-function App() {
     const handleButtonClick = () => {
         alert('سلام! این کد از داخل فایل HTML اجرا شد.');
         console.log('Button clicked inside dynamic component');
@@ -54,7 +45,7 @@ function App() {
     return (
         <DynamicContent 
             url="./root-component.html" 
-            context={{ handleButtonClick, Splitter }} 
+            context={{ handleButtonClick, leftWidth, containerRef, handleMouseDown }} 
         />
     );
 }
