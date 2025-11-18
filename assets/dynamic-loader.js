@@ -57,12 +57,12 @@ window.DynamicContent = function({ url, context = {}, isSystem = false }) {
 
     if (errObj) {
         if (isSystem) return <div style={{color:'red'}}>System Error: {errObj.message}</div>;
-        return <DynamicContent url="./error-display.html" context={{ message: errObj.message }} isSystem={true} />;
+        return <DynamicContent url="./assets/g-error.html" context={{ message: errObj.message }} isSystem={true} />;
     }
 
     if (loading) {
         if (isSystem) return <div className="text-xs text-gray-400 p-2">...</div>;
-        return <DynamicContent url="./loading-display.html" isSystem={true} />;
+        return <DynamicContent url="./assets/g-loading.html" isSystem={true} />;
     }
 
     // Render the content using the factory and current context
