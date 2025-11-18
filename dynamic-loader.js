@@ -1,5 +1,4 @@
 
-// این کامپوننت وظیفه لود کردن، تبدیل و نمایش کدهای JSX از فایل‌های خارجی را دارد.
 // This component handles fetching, transforming, and rendering external JSX files.
 
 window.DynamicContent = function({ url, context = {}, isSystem = false }) {
@@ -18,28 +17,26 @@ window.DynamicContent = function({ url, context = {}, isSystem = false }) {
                 if (!response.ok) throw new Error(`Failed to load ${url}`);
                 const rawText = await response.text();
 
-                // تبدیل JSX به JavaScript قابل اجرا
                 // Transform JSX to executable JavaScript
                 const transformed = Babel.transform(rawText, { presets: ['react'] }).code;
 
-                // آماده‌سازی متغیرهای Context
                 // Prepare context variables
                 // We capture the keys here to define the function arguments.
                 const contextKeys = Object.keys(context);
 
-                // ایجاد تابع برای اجرای کد
-                // ما کد تبدیل شده را درون یک تابع قرار می‌دهیم تا بتوانیم متغیرها را به آن پاس دهیم.
-                // فرض بر این است که کد فایل یک Expression است (مثل یک تگ div اصلی).
+                // Create function to execute code
+                // We wrap the transformed code in a function to pass variables to it.
+                // Assuming the file code is an Expression (like a main div tag).
                 const funcBody = `return ${transformed}`;
                 
-                // ساخت تابع جدید با دسترسی به React و متغیرهای context
+                // Create new function with access to React and context variables
                 const func = new Function('React', ...contextKeys, funcBody);
                 
                 if (active) {
                     setFactory({ func, keys: contextKeys });
                     setLoading(false);
                     
-                    // راه‌اندازی مجدد Flowbite برای المنت‌های جدید
+                    // Re-initialize Flowbite for new elements
                     setTimeout(() => {
                         if (window.initFlowbite) window.initFlowbite();
                     }, 50);
