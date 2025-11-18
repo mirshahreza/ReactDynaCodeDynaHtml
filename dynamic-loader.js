@@ -3,7 +3,7 @@
 // This component handles fetching, transforming, and rendering external JSX files.
 
 window.DynamicContent = function({ url, context = {}, isSystem = false }) {
-    const [content, setContent] = React.useState(null);
+    const [factory, setFactory] = React.useState(null);
     const [loading, setLoading] = React.useState(true);
     const [errObj, setErrObj] = React.useState(null);
 
@@ -24,8 +24,8 @@ window.DynamicContent = function({ url, context = {}, isSystem = false }) {
 
                 // آماده‌سازی متغیرهای Context
                 // Prepare context variables
+                // We capture the keys here to define the function arguments.
                 const contextKeys = Object.keys(context);
-                const contextValues = Object.values(context);
 
                 // ایجاد تابع برای اجرای کد
                 // ما کد تبدیل شده را درون یک تابع قرار می‌دهیم تا بتوانیم متغیرها را به آن پاس دهیم.
@@ -35,11 +35,8 @@ window.DynamicContent = function({ url, context = {}, isSystem = false }) {
                 // ساخت تابع جدید با دسترسی به React و متغیرهای context
                 const func = new Function('React', ...contextKeys, funcBody);
                 
-                // اجرای تابع و دریافت المنت ریکت
-                const element = func(React, ...contextValues);
-
                 if (active) {
-                    setContent(element);
+                    setFactory({ func, keys: contextKeys });
                     setLoading(false);
                     
                     // راه‌اندازی مجدد Flowbite برای المنت‌های جدید
@@ -71,5 +68,16 @@ window.DynamicContent = function({ url, context = {}, isSystem = false }) {
         return <DynamicContent url="./loading-display.html" isSystem={true} />;
     }
 
-    return content;
+    // Render the content using the factory and current context
+    if (factory) {
+        try {
+            const contextValues = factory.keys.map(key => context[key]);
+            return factory.func(React, ...contextValues);
+        } catch (renderErr) {
+            console.error("Render Error:", renderErr);
+            return <div style={{color:'red'}}>Render Error: {renderErr.message}</div>;
+        }
+    }
+
+    return null;
 };
