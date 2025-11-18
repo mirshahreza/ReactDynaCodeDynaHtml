@@ -38,7 +38,7 @@ function App() {
     }, [isDragging]);
 
     const handleButtonClick = () => {
-        alert('سلام! این کد از داخل فایل HTML اجرا شد.');
+        alert('Hello! This code was executed from inside the HTML file.');
         console.log('Button clicked inside dynamic component');
     };
 
